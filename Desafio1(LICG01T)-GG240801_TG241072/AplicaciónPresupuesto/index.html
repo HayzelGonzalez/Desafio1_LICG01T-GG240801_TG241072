@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica del documento -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título mostrado en la pestaña del navegador -->
+  <title>Presupuesto Personal</title>
+
+  <!-- Enlace al archivo de estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Contenedor principal de toda la aplicación -->
+  <div class="app">
+
+    <!-- ========================================
+         SECCIÓN SUPERIOR
+         Muestra el resumen general del presupuesto
+    ========================================= -->
+    <section class="top">
+      <div class="top-content">
+
+        <!-- Título dinámico del mes actual -->
+        <h1 id="tituloMes">
+          <span class="linea1">Presupuesto de</span>
+          <span class="linea2">Marzo 2026</span>
+        </h1>
+
+        <!-- Total disponible del presupuesto:
+             ingresos - egresos -->
+        <div class="presupuesto-total" id="totalPresupuesto">+ 0.00</div>
+
+        <!-- Resumen del total de ingresos -->
+        <div class="resumen-box ingresos-box">
+          <span>INGRESOS:</span>
+          <strong id="totalIngresos">+0.00</strong>
+        </div>
+
+        <!-- Resumen del total de egresos -->
+        <div class="resumen-box egresos-box">
+          <span>EGRESOS:</span>
+          <strong id="totalEgresos">-0.00</strong>
+        </div>
+
+        <!-- Muestra el porcentaje total de gastos
+             respecto a los ingresos -->
+        <div class="porcentaje-linea">
+          <span>Porcentaje de gastos:</span>
+          <div class="badge" id="porcentajeGastos">0%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         SECCIÓN INFERIOR
+         Contiene formulario y listas de transacciones
+    ========================================= -->
+    <section class="bottom">
+
+      <!-- Panel izquierdo:
+           formulario para registrar transacciones -->
+      <div class="panel panel-izquierdo">
+        <div class="titulo-seccion">
+          <div class="circulo">+</div>
+          <h2>Transacción</h2>
+        </div>
+
+        <div class="formulario">
+          <!-- Selector del tipo de transacción -->
+          <div class="select-wrap">
+            <select id="tipo">
+              <option value="" selected disabled>Ingreso | Egreso</option>
+              <option value="ingreso">Ingreso</option>
+              <option value="egreso">Egreso</option>
+            </select>
+          </div>
+
+          <!-- Campo para la descripción -->
+          <input type="text" id="descripcion" placeholder="Descripción">
+
+          <!-- Campo para el monto -->
+          <input type="number" id="monto" placeholder="Monto" min="0">
+
+          <!-- Botón para agregar la transacción -->
+          <button id="btnAgregar">Agregar</button>
+        </div>
+      </div>
+
+      <!-- Panel derecho:
+           muestra las pestañas y las listas -->
+      <div class="panel panel-derecho">
+
+        <!-- Pestañas para alternar entre ingresos y egresos -->
+        <div class="tabs">
+          <button id="tabIngresos" class="tab activo">Ingresos</button>
+          <button id="tabEgresos" class="tab">Egresos</button>
+        </div>
+
+        <!-- Sección visible por defecto: ingresos -->
+        <div id="seccionIngresos">
+          <div id="listaIngresos" class="lista"></div>
+        </div>
+
+        <!-- Sección oculta por defecto: egresos -->
+        <div id="seccionEgresos" class="oculto">
+          <div id="listaEgresos" class="lista"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Enlace al archivo JavaScript con la lógica de la app -->
+  <script src="app.js"></script>
+</body>
+</html>
